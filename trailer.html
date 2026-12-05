@@ -16,6 +16,7 @@
      the trailer itself is playing, so the app only shows it then: YouTube's ads before a trailer
      play muted and out of sight. When an ad comes on, the page moves to the title's next trailer
      (alt=), which often has none; on the last one it waits the ad out unseen.
+     With sound=1 the sound fades in once the trailer itself is showing (ads stay silent).
      ?v=VIDEO_ID&alt=ID2,ID3  &sound=1 for sound  &debug=1 to report what the player is doing. -->
 <div id="player"></div>
 <script>
@@ -27,7 +28,21 @@
   var debug = params.get('debug') === '1';
   var AD_GIVE_UP = 30000;        // waiting out an ad on the last trailer, at most this long
   var STALL = 9000;              // no trailer moving after this long: treat it like an ad
-  var player = null, index = 0, watch = null, shown = false, since = 0, lastTick = 0;
+  var player = null, index = 0, watch = null, shown = false, since = 0, lastTick = 0, fade = null;
+
+  /** Sound on, rising over about a second, once the trailer itself is on screen. */
+  function soundOn() {
+    if (!sound) return;
+    var v = 0;
+    player.setVolume(0);
+    player.unMute();
+    clearInterval(fade);
+    fade = setInterval(function () {
+      v = Math.min(100, v + 10);
+      player.setVolume(v);
+      if (v >= 100) clearInterval(fade);
+    }, 120);
+  }
 
   function tell(state, extra) {
     var m = { reel: 'trailer', state: state, id: ids[index] };
@@ -43,8 +58,8 @@
     if (index >= ids.length - 1) return false;
     index++;
     since = Date.now();
+    player.mute();
     player.loadVideoById(ids[index]);
-    if (!sound) player.mute();
     return true;
   }
 
@@ -56,7 +71,8 @@
       var state = player.getPlayerState(), t = position(), now = Date.now();
       if (debug && now - lastTick > 1000) {
         lastTick = now;
-        tell('tick', { t: Math.round(t * 10) / 10, st: state, d: Math.round(player.getDuration() || 0) });
+        tell('tick', { t: Math.round(t * 10) / 10, st: state, d: Math.round(player.getDuration() || 0),
+          muted: player.isMuted(), vol: player.getVolume() });
       }
       if (shown) return;
       // The trailer itself is playing once its position moves forward with the player "playing".
@@ -66,7 +82,7 @@
       // player says "playing" with the trailer stuck at 0.
       adFor = (state !== 1 && forward) || (state === 1 && t < 0.2) ? adFor + 250 : 0;
       last = t;
-      if (moving >= 2) { shown = true; tell('playing'); return; }
+      if (moving >= 2) { shown = true; soundOn(); tell('playing'); return; }
       var waited = now - since;
       if (adFor >= 1000 || waited >= STALL) {
         if (noted !== index) { noted = index; tell('ad'); }
@@ -84,10 +100,10 @@
     player = new YT.Player('player', {
       videoId: ids[0],
       host: 'https://www.youtube-nocookie.com',
-      playerVars: { autoplay: 1, mute: sound ? 0 : 1, controls: 0, rel: 0, modestbranding: 1, playsinline: 1,
+      playerVars: { autoplay: 1, mute: 1,   // always starts muted, so ads are never heard controls: 0, rel: 0, modestbranding: 1, playsinline: 1,
                     iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0 },
       events: {
-        onReady: function (e) { if (!sound) e.target.mute(); e.target.playVideo(); watchPlayback(); },
+        onReady: function (e) { e.target.mute(); e.target.playVideo(); watchPlayback(); },
         onStateChange: function (e) { if (e.data === YT.PlayerState.ENDED && shown) tell('ended'); },
         // This trailer can't play here (removed, private, embedding off): try the next one.
         onError: function () { if (!next()) { clearInterval(watch); tell('error'); } },
