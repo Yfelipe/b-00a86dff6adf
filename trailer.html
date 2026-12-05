@@ -59,14 +59,16 @@
         tell('tick', { t: Math.round(t * 10) / 10, st: state, d: Math.round(player.getDuration() || 0) });
       }
       if (shown) return;
-      // The trailer itself is playing once its position moves forward.
-      if (state === 1 && t > 0.2 && t > last) moving++; else moving = 0;
+      // The trailer itself is playing once its position moves forward with the player "playing".
+      var forward = t > 0.2 && t > last;
+      if (state === 1 && forward) moving++; else moving = 0;
+      // An ad: the clock runs while the player still says "not started" (seen on the TV), or the
+      // player says "playing" with the trailer stuck at 0.
+      adFor = (state !== 1 && forward) || (state === 1 && t < 0.2) ? adFor + 250 : 0;
       last = t;
       if (moving >= 2) { shown = true; tell('playing'); return; }
-      // "Playing" with the trailer stuck at 0 is an ad.
-      adFor = state === 1 && t < 0.2 ? adFor + 250 : 0;
       var waited = now - since;
-      if (adFor >= 2000 || waited >= STALL) {
+      if (adFor >= 1000 || waited >= STALL) {
         if (noted !== index) { noted = index; tell('ad'); }
         adFor = 0;
         if (next()) return;
