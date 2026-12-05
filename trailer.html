@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trailer</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #player, iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<!-- Reel's TV app plays YouTube trailers through this page: YouTube only plays embeds from
+     pages with a web address, which a TV app doesn't have. It tells the app when the trailer
+     starts, ends or fails (postMessage). ?v=VIDEO_ID, &sound=1 for sound. -->
+<div id="player"></div>
+<script>
+  var params = new URLSearchParams(location.search);
+  var id = (params.get('v') || '').replace(/[^A-Za-z0-9_-]/g, '');
+  var sound = params.get('sound') === '1';
+  function tell(state) { try { parent.postMessage({ reel: 'trailer', state: state }, '*'); } catch (e) {} }
+  if (!id) tell('error');
+  var tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+  window.onYouTubeIframeAPIReady = function () {
+    new YT.Player('player', {
+      videoId: id,
+      host: 'https://www.youtube-nocookie.com',
+      playerVars: { autoplay: 1, mute: sound ? 0 : 1, controls: 0, rel: 0, modestbranding: 1, playsinline: 1,
+                    iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0 },
+      events: {
+        onReady: function (e) { if (!sound) e.target.mute(); e.target.playVideo(); },
+        onStateChange: function (e) {
+          if (e.data === YT.PlayerState.PLAYING) tell('playing');
+          if (e.data === YT.PlayerState.ENDED) tell('ended');
+        },
+        onError: function () { tell('error'); },
+      },
+    });
+  };
+</script>
+</body>
+</html>
