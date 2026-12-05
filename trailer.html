@@ -7,36 +7,88 @@
 <title>Trailer</title>
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
-  #player, iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  #player, iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
 </style>
 </head>
 <body>
 <!-- Reel's TV app plays YouTube trailers through this page: YouTube only plays embeds from
-     pages with a web address, which a TV app doesn't have. It tells the app when the trailer
-     starts, ends or fails (postMessage). ?v=VIDEO_ID, &sound=1 for sound. -->
+     pages with a web address, which a TV app doesn't have. It tells the app (postMessage) when
+     the trailer itself is playing, so the app only shows it then: YouTube's ads before a trailer
+     play muted and out of sight. When an ad comes on, the page moves to the title's next trailer
+     (alt=), which often has none; on the last one it waits the ad out unseen.
+     ?v=VIDEO_ID&alt=ID2,ID3  &sound=1 for sound  &debug=1 to report what the player is doing. -->
 <div id="player"></div>
 <script>
   var params = new URLSearchParams(location.search);
-  var id = (params.get('v') || '').replace(/[^A-Za-z0-9_-]/g, '');
+  function clean(s) { return String(s || '').replace(/[^A-Za-z0-9_-]/g, ''); }
+  var ids = [clean(params.get('v'))].concat((params.get('alt') || '').split(',').map(clean))
+    .filter(function (x, i, a) { return x && a.indexOf(x) === i; }).slice(0, 4);
   var sound = params.get('sound') === '1';
-  function tell(state) { try { parent.postMessage({ reel: 'trailer', state: state }, '*'); } catch (e) {} }
-  if (!id) tell('error');
+  var debug = params.get('debug') === '1';
+  var AD_GIVE_UP = 30000;        // waiting out an ad on the last trailer, at most this long
+  var STALL = 9000;              // no trailer moving after this long: treat it like an ad
+  var player = null, index = 0, watch = null, shown = false, since = 0, lastTick = 0;
+
+  function tell(state, extra) {
+    var m = { reel: 'trailer', state: state, id: ids[index] };
+    if (extra) for (var k in extra) m[k] = extra[k];
+    try { parent.postMessage(m, '*'); } catch (e) {}
+  }
+  if (!ids.length) tell('error');
+
+  /** The trailer's own position. YouTube keeps it at 0 while an ad plays. */
+  function position() { try { return player.getCurrentTime() || 0; } catch (e) { return 0; } }
+
+  function next() {
+    if (index >= ids.length - 1) return false;
+    index++;
+    since = Date.now();
+    player.loadVideoById(ids[index]);
+    if (!sound) player.mute();
+    return true;
+  }
+
+  function watchPlayback() {
+    clearInterval(watch);
+    since = Date.now();
+    var last = 0, moving = 0, adFor = 0, noted = -1;
+    watch = setInterval(function () {
+      var state = player.getPlayerState(), t = position(), now = Date.now();
+      if (debug && now - lastTick > 1000) {
+        lastTick = now;
+        tell('tick', { t: Math.round(t * 10) / 10, st: state, d: Math.round(player.getDuration() || 0) });
+      }
+      if (shown) return;
+      // The trailer itself is playing once its position moves forward.
+      if (state === 1 && t > 0.2 && t > last) moving++; else moving = 0;
+      last = t;
+      if (moving >= 2) { shown = true; tell('playing'); return; }
+      // "Playing" with the trailer stuck at 0 is an ad.
+      adFor = state === 1 && t < 0.2 ? adFor + 250 : 0;
+      var waited = now - since;
+      if (adFor >= 2000 || waited >= STALL) {
+        if (noted !== index) { noted = index; tell('ad'); }
+        adFor = 0;
+        if (next()) return;
+        if (waited >= AD_GIVE_UP) { clearInterval(watch); tell('error'); }
+      }
+    }, 250);
+  }
+
   var tag = document.createElement('script');
   tag.src = 'https://www.youtube.com/iframe_api';
   document.head.appendChild(tag);
   window.onYouTubeIframeAPIReady = function () {
-    new YT.Player('player', {
-      videoId: id,
+    player = new YT.Player('player', {
+      videoId: ids[0],
       host: 'https://www.youtube-nocookie.com',
       playerVars: { autoplay: 1, mute: sound ? 0 : 1, controls: 0, rel: 0, modestbranding: 1, playsinline: 1,
                     iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0 },
       events: {
-        onReady: function (e) { if (!sound) e.target.mute(); e.target.playVideo(); },
-        onStateChange: function (e) {
-          if (e.data === YT.PlayerState.PLAYING) tell('playing');
-          if (e.data === YT.PlayerState.ENDED) tell('ended');
-        },
-        onError: function () { tell('error'); },
+        onReady: function (e) { if (!sound) e.target.mute(); e.target.playVideo(); watchPlayback(); },
+        onStateChange: function (e) { if (e.data === YT.PlayerState.ENDED && shown) tell('ended'); },
+        // This trailer can't play here (removed, private, embedding off): try the next one.
+        onError: function () { if (!next()) { clearInterval(watch); tell('error'); } },
       },
     });
   };
