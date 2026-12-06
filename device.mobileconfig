@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyLists-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <dict>
+    <key>URL</key>
+    <string>https://falling-tree-f15a.yurifelipe16.workers.dev/YOUR-TOKEN</string>
+    <key>DeviceAttributes</key>
+    <array>
+      <string>UDID</string>
+      <string>PRODUCT</string>
+      <string>VERSION</string>
+    </array>
+  </dict>
+  <key>PayloadOrganization</key>
+  <string>Reel</string>
+  <key>PayloadDisplayName</key>
+  <string>Device ID for Reel</string>
+  <key>PayloadDescription</key>
+  <string>Reads this device's ID so it can be added to Reel. Nothing stays installed.</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+  <key>PayloadUUID</key>
+  <string>6F1B2C0E-8A57-4D53-9B1E-52E7C1D4A9F0</string>
+  <key>PayloadIdentifier</key>
+  <string>com.yurifelipe.reel.deviceid</string>
+  <key>PayloadType</key>
+  <string>Profile Service</string>
+</dict>
+</plist>
