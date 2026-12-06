@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friend invite</title>
+<style>
+  html, body { margin: 0; min-height: 100%; background: #0b0b0d; color: #f4f4f5;
+               font: 17px/1.45 -apple-system, system-ui, sans-serif; }
+  main { max-width: 420px; margin: 0 auto; padding: 56px 24px; text-align: center; }
+  h1 { font-size: 26px; margin: 0 0 8px; }
+  p { color: #a1a1aa; margin: 0 0 22px; }
+  a.open { display: block; padding: 15px; border-radius: 14px; background: #f5b83d; color: #111;
+           font-weight: 700; text-decoration: none; }
+  .code { font: 700 20px ui-monospace, Menlo, monospace; letter-spacing: 1px; color: #f4f4f5; }
+  .small { font-size: 14px; margin-top: 26px; }
+</style>
+</head>
+<body>
+<!-- Reel friend invites: chat apps only make https links tappable, so the app shares a link to
+     this page (friend.html#CODE) and the page hands over to the app (reel://friend/CODE).
+     The code stays after the #, so it is never sent to the web server. ?c=CODE works too. -->
+<main>
+  <div id="ok" hidden>
+    <h1>Add me on Reel</h1>
+    <p>Tap below to open Reel and add your friend.</p>
+    <a class="open" id="open" href="#">Open in Reel</a>
+    <p class="small">Nothing happens? Reel needs to be on this phone. You can also enter this
+      code in My List › Friends:</p>
+    <div class="code" id="code"></div>
+  </div>
+  <div id="bad" hidden>
+    <h1>This link isn't complete</h1>
+    <p>Ask your friend to share it again from My List › Friends.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var raw = location.hash.slice(1);
+  if (!raw) { var m = /[?&]c=([^&]*)/.exec(location.search); raw = m ? m[1] : ''; }
+  var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  // Friend codes: 12 characters, no 0/O or 1/I. Anything else is not passed to the app.
+  if (!/^[A-HJ-NP-Z2-9]{12}$/.test(code)) { document.getElementById('bad').hidden = false; return; }
+  var link = 'reel://friend/' + code;
+  document.getElementById('open').href = link;
+  document.getElementById('code').textContent = code.replace(/(.{4})(?=.)/g, '$1-');
+  document.getElementById('ok').hidden = false;
+  location.href = link;      // straight to the app when the browser allows it
+})();
+</script>
+</body>
+</html>
