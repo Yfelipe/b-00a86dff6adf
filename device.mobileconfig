@@ -5,7 +5,7 @@
   <key>PayloadContent</key>
   <dict>
     <key>URL</key>
-    <string>https://falling-tree-f15a.yurifelipe16.workers.dev/YOUR-TOKEN</string>
+    <string>https://falling-tree-f15a.yurifelipe16.workers.dev/7a82e59623288ca395d6ddd13730798b</string>
     <key>DeviceAttributes</key>
     <array>
       <string>UDID</string>
