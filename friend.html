@@ -18,35 +18,55 @@
 </style>
 </head>
 <body>
-<!-- Reel friend invites: chat apps only make https links tappable, so the app shares a link to
-     this page (friend.html#CODE) and the page hands over to the app (reel://friend/CODE).
-     The code stays after the #, so it is never sent to the web server. ?c=CODE works too. -->
+<!-- Reel links: chat apps only make https links tappable, so the app shares links to this
+     page and the page hands over to the app. Everything is after the #, so it is never sent to
+     the web server. Three kinds, each checked against a strict pattern before it is passed on:
+       #CODE                    a friend invite              -> reel://friend/CODE
+       #q.<key>.<id>.<name>     an Android phone asking to use Friends -> reel://afr/...
+       #k.<id>.<sealed key>     the owner's reply to that phone        -> reel://afk/...
+     ?c=CODE also works for invites. -->
 <main>
   <div id="ok" hidden>
-    <h1>Add me on Reel</h1>
-    <p>Tap below to open Reel and add your friend.</p>
+    <h1 id="title"></h1>
+    <p id="lead"></p>
     <a class="open" id="open" href="#">Open in Reel</a>
-    <p class="small">Nothing happens? Reel needs to be on this phone. You can also enter this
-      code in My List › Friends:</p>
+    <p class="small" id="help"></p>
     <div class="code" id="code"></div>
   </div>
   <div id="bad" hidden>
     <h1>This link isn't complete</h1>
-    <p>Ask your friend to share it again from My List › Friends.</p>
+    <p>Ask for it to be shared again from Reel.</p>
   </div>
 </main>
 <script>
 (function () {
+  function show(title, lead, help, link, code) {
+    document.getElementById('title').textContent = title;
+    document.getElementById('lead').textContent = lead;
+    document.getElementById('help').textContent = help;
+    document.getElementById('code').textContent = code || '';
+    document.getElementById('open').href = link;
+    document.getElementById('ok').hidden = false;
+    location.href = link;      // straight to the app when the browser allows it
+  }
   var raw = location.hash.slice(1);
   if (!raw) { var m = /[?&]c=([^&]*)/.exec(location.search); raw = m ? m[1] : ''; }
+  // An Android phone's request: P-256 public key (65 bytes), request id (16 bytes), a name.
+  if (/^q\.[A-Za-z0-9_-]{87}\.[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{0,108}$/.test(raw)) {
+    return show('Friends on Android', 'Open this on the iPhone of whoever shares Reel with you, to approve the phone.',
+      'Nothing happens? This only works on the iPhone that approves Android phones.', 'reel://afr/' + raw.slice(2));
+  }
+  // The reply: request id and the sealed key (only the phone that asked can open it).
+  if (/^k\.[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{150,1400}$/.test(raw)) {
+    return show('Finish setting up Friends', 'Open this on the Android phone that asked.',
+      'Nothing happens? Open this link on the Android phone with Reel.', 'reel://afk/' + raw.slice(2));
+  }
   var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
   // Friend codes: 12 characters, no 0/O or 1/I. Anything else is not passed to the app.
   if (!/^[A-HJ-NP-Z2-9]{12}$/.test(code)) { document.getElementById('bad').hidden = false; return; }
-  var link = 'reel://friend/' + code;
-  document.getElementById('open').href = link;
-  document.getElementById('code').textContent = code.replace(/(.{4})(?=.)/g, '$1-');
-  document.getElementById('ok').hidden = false;
-  location.href = link;      // straight to the app when the browser allows it
+  show('Add me on Reel', 'Tap below to open Reel and add your friend.',
+    'Nothing happens? Reel needs to be on this phone. You can also enter this code in My List \u203a Friends:',
+    'reel://friend/' + code, code.replace(/(.{4})(?=.)/g, '$1-'));
 })();
 </script>
 </body>
