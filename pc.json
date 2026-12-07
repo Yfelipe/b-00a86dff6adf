@@ -1,1 +1,1 @@
-{"code": 2, "version": "1.0.1", "systems": ["mac"], "notes": "Fixes and improvements."}
+{"code": 2, "version": "1.0.1", "systems": ["windows", "linux", "mac"], "notes": "First PC build"}
