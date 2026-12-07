@@ -1,1 +1,1 @@
-{"code": 2, "version": "1.0.1", "systems": ["windows", "linux", "mac"], "notes": "First PC build"}
+{"code": 3, "version": "1.0.2", "systems": ["windows", "linux", "mac"], "notes": "Lists and rows scroll when you drag them, with a finger on a touch screen or with the mouse held down, and keep gliding when you let go. Page Up and Page Down move the page by a screen. A Back button at the top of the side rail, always in the same place; the mouse's Back button works too. Downloads says where the videos are kept on the computer, and opens the folder."}
