@@ -6,92 +6,125 @@
 <meta name="robots" content="noindex">
 <title>Install Reel</title>
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; font: 17px/1.5 -apple-system, system-ui, sans-serif; background: #0d0d0f; color: #f2f2f2; }
-  main { max-width: 520px; margin: 0 auto; padding: 48px 24px; }
-  .app { display: flex; gap: 16px; align-items: center; }
-  .app img { width: 76px; height: 76px; border-radius: 18px; }
-  h1 { font-size: 28px; margin: 0; }
-  .meta { color: #9a9aa0; font-size: 15px; }
-  a.install { display: block; margin: 28px 0 12px; padding: 16px; border-radius: 14px; text-align: center;
-              background: #f5b83d; color: #111; font-weight: 600; text-decoration: none; font-size: 19px; }
-  a.install.second { background: #26262b; color: #f2f2f2; font-size: 17px; margin: 12px 0; }
-  .notes { background: #1a1a1d; border-radius: 12px; padding: 12px 16px; white-space: pre-wrap; }
-  h2 { font-size: 17px; margin: 32px 0 6px; }
-  li { margin: 6px 0; }
-  .small { color: #9a9aa0; font-size: 14px; }
+:root { color-scheme: dark; }
+body { margin: 0; font: 17px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; background: #0d0d0f; color: #f2f2f2; }
+main { max-width: 560px; margin: 0 auto; padding: 40px 20px 60px; }
+.app { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
+.app img { width: 72px; height: 72px; border-radius: 17px; }
+h1 { font-size: 28px; margin: 0; }
+.sub { color: #9a9aa0; font-size: 15px; }
+.card { background: #17171a; border: 1px solid #26262b; border-radius: 18px; margin: 14px 0; overflow: hidden; }
+.card > summary { list-style: none; cursor: pointer; padding: 16px 18px; display: flex; align-items: center; gap: 10px; }
+.card > summary::-webkit-details-marker { display: none; }
+.card > summary .name { font-size: 19px; font-weight: 700; flex: 1; }
+.card > summary .ver { color: #9a9aa0; font-size: 15px; white-space: nowrap; }
+.card > summary::after { content: "+"; color: #9a9aa0; font-size: 22px; width: 18px; text-align: center; }
+.card[open] > summary::after { content: "–"; }
+.card .body { padding: 0 18px 18px; }
+.card.mine { border-color: #f5b83d; }
+.card.mine > summary .name { font-size: 22px; }
+.badge { display: none; background: #f5b83d; color: #111; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.card.mine .badge { display: inline-block; }
+.others { color: #9a9aa0; font-size: 14px; font-weight: 600; margin: 26px 4px 4px; text-transform: uppercase; letter-spacing: .06em; }
+a.button { display: block; margin: 6px 0 12px; padding: 15px; border-radius: 14px; text-align: center; background: #f5b83d; color: #111;
+           font-weight: 700; text-decoration: none; font-size: 19px; }
+a.button.second { background: #26262b; color: #f2f2f2; font-size: 17px; font-weight: 600; }
+a { color: #f5b83d; }
+h3 { font-size: 16px; margin: 20px 0 6px; }
+h4 { font-size: 14px; margin: 14px 0 2px; color: #c9c9ce; }
+ul, ol { margin: 6px 0; padding-left: 22px; }
+li { margin: 5px 0; }
+ul.new li { font-size: 17px; }
+.notes { background: #1f1f23; border-radius: 12px; padding: 12px 14px; margin: 8px 0; }
+.small { color: #9a9aa0; font-size: 14px; }
+details.more { margin-top: 14px; border-top: 1px solid #26262b; padding-top: 10px; }
+details.more > summary { cursor: pointer; color: #c9c9ce; font-weight: 600; font-size: 15px; }
+details.more ul { font-size: 15px; color: #c9c9ce; }
+#udid { font-family: ui-monospace, Menlo, monospace; word-break: break-all; }
 </style>
 </head>
 <body>
 <main>
-  <div class="app">
-    <img src="icon-512.png" alt="">
-    <div>
-      <h1>Reel</h1>
-      <div class="meta">Version 0.1.2 · build 202612072209</div>
-    </div>
-  </div>
-  <a class="install" href="itms-services://?action=download-manifest&amp;url=https://yfelipe.github.io/b-00a86dff6adf/manifest.plist">Install</a>
-  <p class="small">Open this page in Safari on your iPhone or iPad. Works on the 4 registered devices until 6 December 2027.</p>
-  <h2>What's new</h2><div class="notes">70 universes, up from 42, kept up to date without needing a new version of Reel. Story order for more universes, and a line on how each title fits (turn notes off on the page or in Settings › Look &amp; feel). Updating is smoother: tap Update and Reel closes by itself so iOS can install, with a countdown and a way to stay. iCloud sync is quicker: changes go up as you leave the app, and an open app checks every minute.</div>
-  <h2>Installing</h2>
-  <ol>
-    <li>Tap <b>Install</b>, then <b>Install</b> again in the prompt. Reel downloads on your Home Screen.</li>
-    <li>If iOS asks for <b>Developer Mode</b>: Settings › Privacy &amp; Security › Developer Mode, turn it on and restart.</li>
-    <li>"Unable to install"? Your device isn't in this build yet. Send your device ID to whoever shares Reel with you.</li>
+<div class="app"><img src="icon-512.png" alt=""><div><h1>Reel</h1><div class="sub">Install or update, on any device</div></div></div>
+<details class="card" id="p-ios" open><summary><span class="name">iPhone and iPad</span><span class="badge">This device</span><span class="ver">0.1.2</span></summary><div class="body"><a class="button" href="itms-services://?action=download-manifest&amp;url=https://yfelipe.github.io/b-00a86dff6adf/manifest.plist">Install</a><p class="small">Open this page in Safari on your iPhone or iPad. Works on devices that have been registered for Reel.</p><h3>What's new</h3><ul class="new"><li>70 universes, up from 42, kept up to date without needing a new version of Reel.</li><li>Story order for more universes, and a line on how each title fits (turn notes off on the page or in Settings › Look &amp; feel).</li><li>Updating is smoother: tap Update and Reel closes by itself so iOS can install, with a countdown and a way to stay.</li><li>iCloud sync is quicker: changes go up as you leave the app, and an open app checks every minute.</li><li>About once a day Reel tells the person who shared it with you that this copy is in use (Settings › Privacy &amp; about says what is sent).</li></ul><details class="more"><summary>How to install</summary><ol><li>Tap <b>Install</b>, then <b>Install</b> again in the prompt. Reel downloads on your Home Screen.</li><li>If iOS asks for <b>Developer Mode</b>: Settings › Privacy &amp; Security › Developer Mode, turn it on and restart.</li><li>"Unable to install"? Your device isn't in this build yet. Send your device ID to whoever shares Reel with you (see New device).</li></ol></details><details class="more" id="newdevice"><summary>New device?</summary>
+<div id="getid">
+  <a class="button second" href="device.mobileconfig">Get my device ID</a>
+  <ol class="small">
+    <li>On the iPhone or iPad you want Reel on, in <b>Safari</b>, tap the button and choose <b>Allow</b>.</li>
+    <li>Open <b>Settings</b>, tap <b>Profile Downloaded</b> near the top, then <b>Install</b>. It says "Not Signed"; that is expected.</li>
+    <li>You land back here with your ID ready to send.</li>
   </ol>
-  <h2>New device?</h2>
-  <div id="getid">
-    <a class="install second" href="device.mobileconfig">Get my device ID</a>
-    <ol class="small">
-      <li>On the iPhone or iPad you want Reel on, in <b>Safari</b>, tap the button and choose <b>Allow</b>.</li>
-      <li>Open <b>Settings</b>, tap <b>Profile Downloaded</b> near the top, then <b>Install</b>. It says "Not Signed"; that is expected.</li>
-      <li>You land back here with your ID ready to send.</li>
-    </ol>
-    <p class="small">The profile only reads the device's ID, model and software version. It isn't kept as an installed profile; you can remove the downloaded copy afterwards.</p>
-  </div>
-  <div id="gotid" hidden>
-    <div class="notes"><b>Your device ID</b>
-<span id="udid" style="font-family: ui-monospace, Menlo, monospace; word-break: break-all;"></span>
-<span id="about" class="small"></span></div>
-    <a class="install" id="sendid" href="#">Send it</a>
-    <p class="small" id="sent">Send this to whoever shares Reel with you. Once your device is added, come back to this page and tap Install.</p>
-    <p class="small">Tidying up: if Settings still shows <b>Profile Downloaded</b>, tap it and choose <b>Remove Downloaded Profile</b>. It was only used to read the ID.</p>
-  </div>
-  <div id="failid" hidden>
-    <p class="notes">That didn't return a device ID. Try the button again in Safari, or use a Mac as described below.</p>
-  </div>
-  <script>
-  (function () {
-    // Only an ID that looks like one is shown, as text. It arrives after the "#", so it is
-    // never sent to this site's server.
-    var hash = location.hash;
-    if (hash === '#udid=failed') { document.getElementById('failid').hidden = false; return; }
-    var m = /^#udid=([0-9A-Fa-f-]{24,48})(?:&model=([A-Za-z0-9,%]{0,40}))?(?:&os=([A-Za-z0-9.%]{0,24}))?$/.exec(hash);
-    if (!m) return;
-    function clean(s) { try { return decodeURIComponent(s || '').replace(/[^A-Za-z0-9,. ]/g, ''); } catch (e) { return ''; } }
-    var udid = m[1], model = clean(m[2]), os = clean(m[3]);
-    var about = [model, os ? 'software ' + os : ''].filter(Boolean).join(', ');
-    var text = 'My device ID for Reel: ' + udid + (about ? ' (' + about + ')' : '');
-    document.getElementById('udid').textContent = udid;
-    document.getElementById('about').textContent = about;
-    document.getElementById('getid').hidden = true;
-    document.getElementById('gotid').hidden = false;
-    document.getElementById('gotid').scrollIntoView();
-    document.getElementById('sendid').addEventListener('click', function (e) {
-      e.preventDefault();
-      var note = document.getElementById('sent');
-      if (navigator.share) { navigator.share({ text: text }).catch(function () {}); return; }
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(function () { note.textContent = 'Copied. Paste it in a message to whoever shares Reel with you.'; });
-      }
-    });
-  })();
-  </script>
-  <p class="small">No luck, or you have a Mac handy? Connect it to a Mac, select it in Finder, and click the line under its name until the UDID shows. Right-click to copy it, and send it over. Once it is registered, a new build is published here.</p>
-  <h2>Android</h2>
-  <a class="install second" href="https://github.com/Yfelipe/b-00a86dff6adf/releases/download/android-8/app.apk">Download Reel for Android</a>
-  <p class="small">Version 1.3.3. Open the downloaded file and choose Install; Android asks once to allow installs from your browser. On an older or unusual phone, use the <a href="https://github.com/Yfelipe/b-00a86dff6adf/releases/download/android-8/app-universal.apk" style="color:#f5b83d">universal version</a>.</p>
+  <p class="small">The profile only reads the device's ID, model and software version. It isn't kept as an installed profile; you can remove the downloaded copy afterwards.</p>
+  <p class="small">Safari says it can't install the profile? Open this page in Safari itself (not inside another app). If <b>Stolen Device Protection</b> is on and you're away from home, iPhone makes you wait an hour: try again at home, or after the wait.</p>
+</div>
+<div id="gotid" hidden>
+  <div class="notes"><b>Your device ID</b><br>
+  <span id="udid"></span><br>
+  <span id="about" class="small"></span></div>
+  <a class="button" id="sendid" href="#">Send it</a>
+  <p class="small" id="sent">Send this to whoever shares Reel with you. Once your device is added, come back to this page and tap Install.</p>
+  <p class="small">Tidying up: if Settings still shows <b>Profile Downloaded</b>, tap it and choose <b>Remove Downloaded Profile</b>. It was only used to read the ID.</p>
+</div>
+<div id="failid" hidden>
+  <p class="notes">That didn't return a device ID. Try the button again in Safari, or use a Mac as described below.</p>
+</div>
+<p class="small">No luck, or you have a Mac handy? Connect it to a Mac, select it in Finder, and click the line under its name until the UDID shows. Right-click to copy it, and send it over. Once it is registered, a new build is published here.</p>
+</details></div></details>
+<details class="card" id="p-android" open><summary><span class="name">Android</span><span class="badge">This device</span><span class="ver">1.5.0</span></summary><div class="body"><a class="button" href="https://github.com/Yfelipe/b-00a86dff6adf/releases/download/android-10/app.apk">Download for Android</a><p class="small">Open the downloaded file and choose Install; Android asks once to allow installs from your browser. On an older or unusual phone or tablet, use the <a href="https://github.com/Yfelipe/b-00a86dff6adf/releases/download/android-10/app-universal.apk">universal version</a>. Already have Reel? It offers the update itself.</p><h3>What's new</h3><ul class="new"><li>70 universes, up from 42, with story order and a line on how each title fits (turn notes off on the page or in Settings › Look &amp; feel).</li><li>Picture in picture no longer goes black, and the picture comes back when you return to Reel.</li><li>Reel pauses when you leave it without picture in picture.</li><li>A stream that cuts off early no longer marks the video as watched.</li><li>About once a day Reel tells the person who shared it with you that this copy is in use (Settings › Privacy &amp; about says what is sent).</li></ul></div></details>
+<details class="card" id="p-tv" open><summary><span class="name">Samsung TV</span><span class="badge">This device</span><span class="ver">0.3.0</span></summary><div class="body"><p class="small">Reel for Samsung TV is put on the TV by whoever shares Reel with you; there is nothing to download here. Link it to your phone from the TV's profile screen.</p><h3>What's new</h3><ul class="new"><li>The list of universes, story order and notes now come from the Reel Universes addon: 70 universes.</li><li>On a universe&#x27;s page, a bar at the bottom of the screen says how the focused title fits; posters show the title, year and IMDb rating.</li><li>The TV tells the owner&#x27;s counter that it is in use, about once a day.</li></ul></div></details>
 </main>
+<script>
+(function () {
+  // Which card is for this device. iPads say they are Macs, so a Mac with a touch screen counts.
+  var ua = navigator.userAgent || '', mine = null;
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) mine = 'ios';
+  else if (/Android/.test(ua)) mine = /\bTV\b|SmartTV|Tizen/.test(ua) ? 'tv' : 'android';
+  else if (/Tizen|SMART-TV|SmartTV/.test(ua)) mine = 'tv';
+  else if (/Windows|Linux|X11|Macintosh/.test(ua)) mine = 'pc';
+  // Coming back from "Get my device ID" is always about an iPhone or iPad.
+  if (/^#udid=/.test(location.hash)) mine = 'ios';
+  var card = mine && document.getElementById('p-' + mine);
+  var cards = document.querySelectorAll('details.card');
+  if (card) {
+    card.classList.add('mine');
+    card.open = true;
+    card.parentNode.insertBefore(card, cards[0]);
+    for (var i = 0; i < cards.length; i++) if (cards[i] !== card) cards[i].open = false;
+    if (cards.length > 1) {
+      var label = document.createElement('div');
+      label.className = 'others';
+      label.textContent = 'Other devices';
+      card.parentNode.insertBefore(label, card.nextSibling);
+    }
+  }
+  // The device ID comes back after the "#", so it is never sent to this site's server. Only an
+  // ID that looks like one is shown, as text.
+  var hash = location.hash;
+  var fail = document.getElementById('failid'), got = document.getElementById('gotid');
+  if (!got) return;
+  function openNew() { var d = document.getElementById('newdevice'); if (d) d.open = true; }
+  if (hash === '#udid=failed') { fail.hidden = false; openNew(); fail.scrollIntoView(); return; }
+  var m = /^#udid=([0-9A-Fa-f-]{24,48})(?:&model=([A-Za-z0-9,%]{0,40}))?(?:&os=([A-Za-z0-9.%]{0,24}))?$/.exec(hash);
+  if (!m) return;
+  function clean(s) { try { return decodeURIComponent(s || '').replace(/[^A-Za-z0-9,. ]/g, ''); } catch (e) { return ''; } }
+  var udid = m[1], model = clean(m[2]), os = clean(m[3]);
+  var about = [model, os ? 'software ' + os : ''].filter(Boolean).join(', ');
+  var text = 'My device ID for Reel: ' + udid + (about ? ' (' + about + ')' : '');
+  document.getElementById('udid').textContent = udid;
+  document.getElementById('about').textContent = about;
+  document.getElementById('getid').hidden = true;
+  got.hidden = false;
+  openNew();
+  got.scrollIntoView();
+  document.getElementById('sendid').addEventListener('click', function (e) {
+    e.preventDefault();
+    var note = document.getElementById('sent');
+    if (navigator.share) { navigator.share({ text: text }).catch(function () {}); return; }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(function () { note.textContent = 'Copied. Paste it in a message to whoever shares Reel with you.'; });
+    }
+  });
+})();
+</script>
 </body>
 </html>
