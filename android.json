@@ -1,1 +1,1 @@
-{"code": 11, "version": "1.5.1", "notes": "Fixes and improvements."}
+{"code": 12, "version": "1.5.2", "notes": "Fixed an error (\"Key … was already used\") when scrolling a row in which an addon lists the same title twice. Download any stream, not only torrents: long-press a stream and choose Download. Links from TorBox and other debrid services now save as files too. Pause a download and carry on later from where it stopped, from the stream's long-press menu or the new button beside it in Downloads."}
