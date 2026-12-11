@@ -1,1 +1,1 @@
-{"build": 202612102216, "version": "0.1.5", "notes": "Fixed: Reel could freeze completely after going into or out of picture in picture (most often on the iPhone Duo), with the floating window stuck too.", "devices": 5, "expires": "6 December 2027"}
+{"build": 202612111448, "version": "0.1.6", "notes": "This version also installs on a newly added iPhone. Nothing else changes.", "devices": 5, "expires": "6 December 2027"}
