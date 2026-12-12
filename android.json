@@ -1,1 +1,1 @@
-{"code": 27, "version": "1.5.17", "notes": "IPTV live channels from providers that send the player to a secure server with a certificate for another name now play: Reel fetches those streams itself and passes them to the player."}
+{"code": 28, "version": "1.5.18", "notes": "When an IPTV live channel won't play, the message now shows each step of the connection, to help find the cause."}
