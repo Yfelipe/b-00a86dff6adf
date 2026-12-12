@@ -1,1 +1,1 @@
-{"code": 24, "version": "1.5.14", "notes": "Live TV: add more than one IPTV provider, with an Xtream Codes login or a playlist link (M3U). An Xtream panel's own playlist link signs in as Xtream, so movies, series and the guide work too. Settings › Live TV has a switch to show providers merged into one list or apart."}
+{"code": 25, "version": "1.5.15", "notes": "Live TV: a provider's channels that wouldn't play on Android (the login in the stream address is now written as on the iPhone), and when a channel still won't play, the message says what the provider answered."}
