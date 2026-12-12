@@ -1,1 +1,1 @@
-{"code": 26, "version": "1.5.16", "notes": "IPTV live channels that wouldn't start now try other ways in before giving up: where the provider's link really leads (on plain http when it moves to a secure server with the wrong certificate), the HLS version, and the short address."}
+{"code": 27, "version": "1.5.17", "notes": "IPTV live channels from providers that send the player to a secure server with a certificate for another name now play: Reel fetches those streams itself and passes them to the player."}
