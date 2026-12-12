@@ -1,1 +1,1 @@
-{"code": 23, "version": "1.5.13", "notes": "Fixes and improvements."}
+{"code": 24, "version": "1.5.14", "notes": "Live TV: add more than one IPTV provider, with an Xtream Codes login or a playlist link (M3U). An Xtream panel's own playlist link signs in as Xtream, so movies, series and the guide work too. Settings › Live TV has a switch to show providers merged into one list or apart."}
