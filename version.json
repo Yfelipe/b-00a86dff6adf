@@ -1,1 +1,1 @@
-{"build": 202612130149, "version": "0.1.13", "notes": "Fixes and improvements.", "devices": 6, "expires": "6 December 2027"}
+{"build": 202612130222, "version": "0.1.14", "notes": "Live TV: add more than one IPTV provider, with an Xtream Codes login or a playlist link (M3U). An Xtream panel's own playlist link signs in as Xtream, so movies, series and the guide work too. Settings › Live TV has a switch to show providers merged into one list or apart.", "devices": 6, "expires": "6 December 2027"}
