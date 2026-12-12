@@ -1,1 +1,1 @@
-{"code": 25, "version": "1.5.15", "notes": "Live TV: a provider's channels that wouldn't play on Android (the login in the stream address is now written as on the iPhone), and when a channel still won't play, the message says what the provider answered."}
+{"code": 26, "version": "1.5.16", "notes": "IPTV live channels that wouldn't start now try other ways in before giving up: where the provider's link really leads (on plain http when it moves to a secure server with the wrong certificate), the HLS version, and the short address."}
