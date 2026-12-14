@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put Reel on your Samsung TV</title>
+<style>
+  body { font: 16px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 20px; color: #1b1b1f; }
+  h1 { font-size: 28px; margin-bottom: 4px; } h2 { font-size: 20px; margin-top: 32px; }
+  .sub { color: #5f6068; margin-top: 0; } code, kbd { background: #f0f0f3; border-radius: 4px; padding: 1px 5px; font-size: 14px; }
+  pre { background: #f0f0f3; border-radius: 8px; padding: 12px 14px; overflow-x: auto; } li { margin: 6px 0; }
+  .box { border: 1px solid #e2e2e8; border-radius: 10px; padding: 12px 16px; background: #fafafc; }
+</style>
+</head>
+<body>
+<h1>Put Reel on your Samsung TV</h1>
+<p class="sub">For Samsung smart TVs from 2018 on. About 20 minutes the first time, one minute after that.</p>
+
+<div class="box">Samsung TVs only take apps signed for that TV, so you sign Reel yourself with Samsung's free
+tools and your own (free) Samsung account. The script in this folder does the signing and installing;
+you do the four steps below once.</div>
+
+<h2>1. Install Tizen Studio (once)</h2>
+<ol>
+  <li>Download <b>Tizen Studio</b> from
+    <a href="https://developer.samsung.com/smarttv/develop/getting-started/setting-up-sdk/installing-tv-sdk.html">Samsung's TV developer site</a>
+    and install it in the suggested place (<code>~/tizen-studio</code> on Mac and Linux, <code>C:\tizen-studio</code> on Windows).</li>
+  <li>When it opens the <b>Package Manager</b>, go to the <b>Extension SDK</b> tab and install
+    <b>Samsung Certificate Extension</b> and <b>TV Extensions</b> (the newest one). Check that <b>Tizen SDK tools</b> is installed in <b>Main SDK</b>.</li>
+</ol>
+
+<h2>2. Turn on Developer Mode on the TV (once)</h2>
+<ol>
+  <li>Find this computer's IP address: Mac: System Settings › Wi-Fi › Details; Windows: Settings › Network › your connection › Properties.</li>
+  <li>On the TV, open <b>Apps</b>, then press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd> on the remote.</li>
+  <li>Turn <b>Developer Mode</b> on, type the computer's IP address, and press OK.</li>
+  <li>Restart the TV: hold the power button on the remote until the Samsung logo shows.</li>
+  <li>Note the TV's IP address: <b>Settings › General › Network › Network Status › IP Settings</b>.</li>
+</ol>
+
+<h2>3. Run the script</h2>
+<p><b>Mac or Linux:</b> open Terminal, type <code>bash </code> (with a space), drag <code>install.sh</code> from this folder into the window, and press Return.</p>
+<p><b>Windows:</b> double-click <code>Install on TV (Windows).bat</code>. If Windows warns about it, click <b>More info › Run anyway</b>.</p>
+<p>Type the TV's IP address when it asks. The first time, it stops at the certificate step and opens Certificate Manager for you: that's step 4.</p>
+
+<h2>4. Make your Samsung certificate (once)</h2>
+<p>Leave the TV on: the script has just connected it, so Certificate Manager can read its ID (DUID).</p>
+<ol>
+  <li>In <b>Certificate Manager</b> (Tizen Studio › Tools › Certificate Manager), click <b>+</b>.</li>
+  <li>Choose <b>Samsung</b>, then <b>TV</b>. Name the profile <b>Reel</b>.</li>
+  <li><b>Create a new author certificate</b>: any name, and a password you'll remember.</li>
+  <li>Sign in with your <b>Samsung account</b> (make one for free if you don't have one).</li>
+  <li><b>Create a new distributor certificate</b>, privilege <b>Public</b>. Your TV's DUID should already be in the list.</li>
+  <li>Finish, then run the script again (step 3). It signs Reel, installs it and opens it.</li>
+</ol>
+
+<h2>Updating</h2>
+<p>When there's a new Reel, download it again and run the script. Your profiles and settings stay on the TV.
+The TV must still be in Developer Mode with this computer's IP address.</p>
+
+<h2>On the TV</h2>
+<p>Create a profile, then scan the QR code with your iPhone running Reel to send it your TorBox key and addons,
+or type your TorBox key (from torbox.app/settings) with the remote.</p>
+
+<h2>If something goes wrong</h2>
+<ul>
+  <li><b>"Couldn't reach the TV"</b>: the TV is off or asleep, it's on another network, or Developer Mode has an old IP address for this computer
+    (computers' addresses change now and then). Fix it in step 2 and restart the TV.</li>
+  <li><b>"The TV said no"</b> or a certificate error: the certificate was made for another TV, or before the TV was connected.
+    Make a new profile in step 4 with the TV connected, and run the script with it: <code>TIZEN_PROFILE=Reel2 bash install.sh</code>
+    (Windows: set <code>TIZEN_PROFILE</code> first).</li>
+  <li><b>"Signing failed"</b>: the author certificate's password is wrong. In Certificate Manager, check the profile.</li>
+  <li>A Samsung certificate lasts a few years and works only for the TVs listed in it. For a second TV, add its DUID to a new distributor certificate.</li>
+</ul>
+</body>
+</html>
