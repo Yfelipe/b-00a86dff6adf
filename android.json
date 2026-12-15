@@ -1,1 +1,1 @@
-{"code": 28, "version": "1.5.18", "notes": "When an IPTV live channel won't play, the message now shows each step of the connection, to help find the cause."}
+{"code": 29, "version": "1.5.19", "notes": "Link with the TV over your home Wi-Fi: scan the TV's code in Settings › Link a TV, press Link on the TV; profiles stay in step both ways, and TorBox, TMDB, IPTV and addons are sent when you ask. Remove a title from Continue watching, and an Info button in the player that opens the title's page. IPTV settings: Cancel and Save now sit together on the right."}
