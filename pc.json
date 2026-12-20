@@ -1,1 +1,1 @@
-{"code": 13, "version": "1.0.12", "systems": ["windows", "mac"], "notes": "Nearby sync now keeps everything the same between your paired devices: every setting except the player and video decoding, plus your TorBox and TMDB keys, IPTV providers and addons (sealed, newest change wins). Each paired device has a \"Keys, logins and addons\" switch to keep those apart."}
+{"code": 14, "version": "1.0.13", "systems": ["windows", "mac"], "notes": "On a Mac, the installer now opens without the \"Apple could not verify Reel\" warning: it's signed and checked by Apple."}
