@@ -1,1 +1,1 @@
-{"code": 32, "version": "1.5.22", "notes": "Nearby sync now keeps everything the same between your paired devices: every setting except the player and video decoding, plus your TorBox and TMDB keys, IPTV providers and addons (sealed, newest change wins). Each paired device has a \"Keys, logins and addons\" switch to keep those apart."}
+{"code": 33, "version": "1.5.23", "notes": "Fixes and improvements."}
