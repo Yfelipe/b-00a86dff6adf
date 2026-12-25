@@ -1,1 +1,1 @@
-{"build": 202612210205, "version": "0.1.19", "notes": "Reel opens again on iOS 27 with IPTV providers added: 0.1.18 closed at once on launch. With torrents off on this device and no TorBox key, Quick play no longer picks a torrent that can't play, and tapping one says why instead of asking for a TorBox key.", "devices": 6, "expires": "15 December 2027"}
+{"build": 202612251500, "version": "0.1.20", "notes": "Reel can now be installed on a newly added iPhone. Nothing else changed since 0.1.19.", "devices": 7, "expires": "15 December 2027"}
